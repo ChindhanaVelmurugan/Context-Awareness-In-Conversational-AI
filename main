@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Context Aware Chatbot</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#2b5876,#4e4376);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+.chat-container{
+width:400px;
+background:white;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+overflow:hidden;
+}
+
+.chat-header{
+background:#4e4376;
+color:white;
+padding:15px;
+text-align:center;
+font-size:20px;
+}
+
+.chat-box{
+height:350px;
+padding:15px;
+overflow-y:auto;
+background:#f5f5f5;
+}
+
+.message{
+margin:10px 0;
+padding:10px;
+border-radius:10px;
+max-width:80%;
+}
+
+.user{
+background:#4e4376;
+color:white;
+margin-left:auto;
+}
+
+.bot{
+background:#e0e0e0;
+}
+
+.chat-input{
+display:flex;
+border-top:1px solid #ddd;
+}
+
+.chat-input input{
+flex:1;
+padding:12px;
+border:none;
+outline:none;
+font-size:16px;
+}
+
+.chat-input button{
+background:#4e4376;
+color:white;
+border:none;
+padding:12px 20px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="chat-container">
+
+<div class="chat-header">
+Context Aware AI Chatbot
+</div>
+
+<div class="chat-box" id="chatBox">
+<div class="message bot">Hello! Ask me about weather or restaurants.</div>
+</div>
+
+<div class="chat-input">
+<input type="text" id="userInput" placeholder="Type message...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+</div>
+
+<script>
+
+let lastTopic = "";
+
+function sendMessage(){
+
+let input = document.getElementById("userInput");
+let message = input.value;
+
+if(message.trim()=="") return;
+
+addMessage(message,"user");
+
+let response = getBotResponse(message);
+
+setTimeout(()=>{
+addMessage(response,"bot");
+},500);
+
+input.value="";
+}
+
+function addMessage(text,type){
+
+let chatBox = document.getElementById("chatBox");
+
+let msg = document.createElement("div");
+msg.classList.add("message",type);
+msg.innerText=text;
+
+chatBox.appendChild(msg);
+
+chatBox.scrollTop = chatBox.scrollHeight;
+
+}
+
+function getBotResponse(message){
+
+message = message.toLowerCase();
+
+if(message.includes("weather")){
+lastTopic="weather";
+return "Today's weather is sunny.";
+}
+
+if(message.includes("restaurant")){
+lastTopic="restaurant";
+return "I recommend an Italian restaurant nearby.";
+}
+
+if(message.includes("tomorrow") && lastTopic=="weather"){
+return "Tomorrow will be cloudy.";
+}
+
+if(message.includes("cheapest") && lastTopic=="restaurant"){
+return "Luigi's Pizza is the cheapest option.";
+}
+
+return "Sorry, I didn't understand that.";
+
+}
+
+</script>
+
+</body>
+
+</html>
